@@ -1,0 +1,305 @@
+﻿.card,
+.pack {
+  --x: 30%;
+  --y: 15%;
+  container-type: inline-size;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.18s ease-out;
+  aspect-ratio: 0.705;
+  border-radius: 6% / 4%;
+  padding: 2.1%;
+  background:
+    repeating-linear-gradient(130deg, #fff1 0 1px, transparent 2px 4px),
+    conic-gradient(
+      from 25deg,
+      #161420,
+      var(--metal),
+      white,
+      var(--metal),
+      #252433,
+      var(--metal),
+      white,
+      #353645,
+      var(--metal),
+      #161420
+    );
+  box-shadow:
+    0 12px 25px #0007,
+    inset 0 0 1px 1px #fff9;
+}
+.card {
+  width: 100%;
+}
+.face {
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4%;
+  border: 2px solid #191a24;
+  background: radial-gradient(
+    ellipse at 60% 35%,
+    color-mix(in srgb, var(--metal) 62%, black),
+    #10131c 75%
+  );
+  display: grid;
+  place-items: center;
+}
+.face strong {
+  font: italic 1000 36cqw Arial;
+  color: #fff9;
+}
+.face img,
+.face:before,
+.face:after,
+.pack:after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 24%;
+  pointer-events: none;
+}
+.face:before,
+.face:after,
+.pack:after {
+  content: "";
+  z-index: 1;
+}
+.face:before {
+  background:
+    linear-gradient(#05060bd9, transparent 20% 42%, #080913ed 77%, #070811),
+    linear-gradient(115deg, var(--metal), transparent 16% 79%, var(--metal));
+  box-shadow:
+    inset 0 0 0 1px var(--metal),
+    inset 0 0 6cqw #0008;
+}
+.face:after,
+.pack:after {
+  background:
+    radial-gradient(circle at var(--x) var(--y), #fff6, transparent 37%),
+    linear-gradient(
+      118deg,
+      transparent 20%,
+      #fff3 26%,
+      transparent 31% 70%,
+      #fff3 77%,
+      transparent 85%
+    );
+  mix-blend-mode: overlay;
+  z-index: 3;
+}
+.e4 .face:after,
+.e6 .face:after {
+  background:
+    radial-gradient(
+      circle at var(--x) var(--y),
+      #fff9,
+      #aaf5 18%,
+      #8ff5 24%,
+      #fdf5 30%,
+      transparent 50%
+    ),
+    repeating-linear-gradient(125deg, #fff2, transparent 1cqw 2cqw);
+  mix-blend-mode: screen;
+  opacity: 0.65;
+}
+.e5 .face:before {
+  background:
+    linear-gradient(#160822bb, transparent 27% 44%, #180c30 80%),
+    conic-gradient(
+      from 145deg at 88% 40%,
+      #ba65ff99,
+      transparent 8%,
+      #af60ff55 12%,
+      transparent 19%
+    );
+}
+.e6 {
+  background: conic-gradient(
+    #ffe49a,
+    #372306,
+    #ffcb4b,
+    #fff9bd,
+    #070706,
+    #fbc350,
+    #000,
+    #ffe49a
+  );
+}
+.legend,
+.stamp {
+  position: absolute;
+  z-index: 2;
+  width: 100%;
+  color: white;
+  text-shadow: 0 2px 6px black;
+}
+.stamp {
+  top: 4%;
+  padding: 0 6%;
+  display: flex;
+  justify-content: space-between;
+  font: 700 5cqw monospace;
+  align-items: center;
+}
+.stamp span {
+  font: italic 1000 9cqw Arial;
+  color: var(--metal);
+}
+.legend {
+  text-align: center;
+  bottom: 3%;
+  padding: 0 3%;
+}
+.legend b {
+  display: block;
+  font: italic 900 9cqw/1 Arial;
+  text-transform: uppercase;
+  letter-spacing: -0.05em;
+  overflow-wrap: anywhere;
+}
+.legend small {
+  display: block;
+  font-size: 5.2cqw;
+  margin: 3% 0 5%;
+  color: #e1e3ee;
+}
+.legend em {
+  display: block;
+  color: var(--metal);
+  font: 800 5cqw "Segoe UI";
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 3%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--metal) 24%, #030511),
+    transparent
+  );
+  border-block: 1px solid var(--metal);
+  clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%);
+}
+.fan {
+  position: absolute;
+  width: clamp(170px, 15vw, 215px);
+  left: 72%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.fan .card {
+  position: absolute;
+  inset: 0;
+  transform: translate(-58%, 3%) rotate(-18deg) scale(0.93);
+}
+.fan .card:nth-child(2) {
+  transform: translate(58%, 3%) rotate(18deg) scale(0.93);
+}
+.pack {
+  width: 100%;
+  aspect-ratio: 0.69;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4%;
+  border-radius: 1%;
+  transform: rotate(-5deg);
+  color: var(--accent);
+  border-inline: 2px solid #dadfe88a;
+  box-shadow:
+    0 21px 24px #000b,
+    inset 0 0 10px #fff5;
+  background:
+    linear-gradient(
+      95deg,
+      #fff5,
+      transparent 4%,
+      #fff2 8%,
+      transparent 16% 82%,
+      #fff3 91%,
+      transparent 96%,
+      #fff4
+    ),
+    repeating-linear-gradient(
+      127deg,
+      transparent 0 6%,
+      #ffffff15 6.3%,
+      transparent 7%
+    ),
+    linear-gradient(
+      135deg,
+      #14171c 26%,
+      var(--accent) 26% 28%,
+      #171c21 28% 32%,
+      var(--accent) 32% 61%,
+      #101317 61% 65%,
+      var(--accent) 65% 67%,
+      #101317 67%
+    );
+}
+.pack:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, #ffffff70 0 1px, #0005 2px 3px),
+    linear-gradient(#777, #15151a, #646568);
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 6%,
+    0 6%,
+    0 94%,
+    100% 94%,
+    100% 100%,
+    0 100%
+  );
+}
+.pack b {
+  font: italic 1000 13cqw/0.95 Arial;
+  letter-spacing: -0.07em;
+  text-transform: uppercase;
+  color: white;
+  text-shadow: 1px 3px 4px black;
+}
+.pack b:last-of-type {
+  font-size: 11cqw;
+}
+.pack small {
+  font: bold 5.2cqw monospace;
+  color: var(--accent);
+  letter-spacing: 0.11em;
+}
+.pack div {
+  width: 62%;
+  color: #121518;
+  filter: drop-shadow(3px 5px 2px #15171966);
+  transform: rotate(15deg);
+  background: radial-gradient(circle, #fff, var(--accent) 59%, transparent 60%);
+  line-height: 0;
+}
+.pack svg {
+  width: 100%;
+  stroke-width: 1.1;
+}
+.zoom .pack {
+  margin: auto;
+  width: min(60vw, 320px);
+}
+@media (max-width: 1050px) {
+  .fan {
+    width: 16vw;
+    left: 74%;
+  }
+}
+@media (max-width: 760px) {
+  .fan {
+    top: 30%;
+    left: 50%;
+    width: min(38vw, 155px);
+  }
+}
